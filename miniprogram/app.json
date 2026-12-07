@@ -5,8 +5,7 @@
     "pages/contact/index",
     "pages/project2/index",
     "pages/project3/index",
-    "pages/statistics/index",
-    "pages/project4/index"
+    "pages/statistics/index"
   ],
   "window": {
     "navigationBarBackgroundColor": "#ffffff",

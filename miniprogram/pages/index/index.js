@@ -21,12 +21,6 @@ Page({
         title:"个人记账本",
         image:"/images/work3.jpg",
         page:"project3"
-      },
-      {
-        id:4,
-        title:"到期管理",
-        image:"/images/work4.jpg",
-        page:"project4"
       }
     ]
   },
