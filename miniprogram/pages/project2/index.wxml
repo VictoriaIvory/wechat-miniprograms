@@ -1,0 +1,132 @@
+<!-- pages/project2/index.wxml -->
+<view class="container">
+  
+  <!-- 顶部进度条 -->
+  <view class="header">
+    <text class="title">今日完成率</text>
+    <text class="percentage">{{progress}}</text>
+    <view class="progress-bar-bg">
+      <view class="progress-bar-fill" style="width: {{progress}}"></view>
+    </view>
+  </view>
+
+  <!-- 输入框区域 -->
+  <view class="input-area">
+    <input 
+      class="input-box" 
+      placeholder="输入今天的计划..." 
+      value="{{inputValue}}" 
+      bindinput="onInput" 
+      confirm-type="done" 
+      bindconfirm="onAdd"
+    />
+    <button class="add-btn" bindtap="onAdd">添加</button>
+  </view>
+
+  <!-- 添加时的标签选择栏 -->
+  <view class="tag-selector">
+    <text class="selector-label">标签:</text>
+    <view 
+      class="tag-item {{selectedTag === item.name ? 'active' : ''}}" 
+      wx:for="{{tags}}" 
+      wx:key="name"
+      data-name="{{item.name}}"
+      bindtap="selectTag"
+      style="background-color: {{selectedTag === item.name ? item.color : '#f5f5f5'}}; color: {{selectedTag === item.name ? item.textColor : '#999'}}">
+      {{item.name}}
+    </view>
+  </view>
+
+  <!-- 添加时的优先级选择栏 -->
+  <view class="tag-selector priority-selector">
+    <text class="selector-label">优先级:</text>
+    <view 
+      class="priority-item {{selectedPriority === item.name ? 'active' : ''}}" 
+      wx:for="{{priorities}}" 
+      wx:key="name" 
+      data-name="{{item.name}}" 
+      bindtap="selectPriority"
+      style="border-color: {{item.color}}; color: {{selectedPriority === item.name ? '#fff' : item.color}}; background-color: {{selectedPriority === item.name ? item.color : 'transparent'}}">
+      {{item.name}}
+    </view>
+  </view>
+
+  <!-- ✅ 列表筛选标签栏（已修复事件名） -->
+  <view class="tag-selector filter-bar">
+    <view 
+      class="tag-item {{currentFilterTag === item.name ? 'active' : ''}}" 
+      wx:for="{{tags}}" 
+      wx:key="name" 
+      data-name="{{item.name}}" 
+      bindtap="onSelectFilterTag"
+      style="background-color: {{currentFilterTag === item.name ? item.color : '#f5f5f5'}}; color: {{currentFilterTag === item.name ? item.textColor : '#999'}}">
+      {{item.name}}
+    </view>
+    <!-- "全部"按钮 -->
+    <view 
+      class="tag-item {{currentFilterTag === '' ? 'active' : ''}}" 
+      bindtap="onSelectFilterTag" 
+      data-name=""
+      style="background-color: {{currentFilterTag === '' ? '#e6f7ff' : '#f5f5f5'}}; color: {{currentFilterTag === '' ? '#1890ff' : '#999'}}">
+      全部
+    </view>
+  </view>
+
+  <!-- 悬浮清空按钮 -->
+  <view wx:if="{{hasCompleted}}" class="clear-floating-btn" bindtap="clearCompleted">
+    <text class="icon">🗑️</text>
+    <text class="txt">清空已完成</text>
+  </view>
+
+  <!-- 任务列表区域 -->
+  <scroll-view class="list-container" scroll-y>
+    <!-- 空状态：判断 filteredList -->
+    <view wx:if="{{filteredList.length === 0}}" class="empty-state">
+      <text class="empty-icon">📝</text>
+      <text class="empty-text">暂无待办事项</text>
+      <text class="empty-sub">点击下方按钮添加新任务吧</text>
+    </view>
+
+    <!-- ✅ 修复：block 上不要写 wx:key，必须写在子元素上 -->
+    <block wx:for="{{filteredList}}" wx:for-item="item" wx:for-index="index">
+      <view class="slide-item" 
+            wx:key="id" 
+            data-index="{{index}}" 
+            bindtouchstart="touchStart" 
+            bindtouchmove="touchMove" 
+            bindtouchend="touchEnd">
+      
+        <!-- 删除按钮 (背景层) -->
+        <view class="delete-btn" catchtap="onDelete" data-index="{{index}}">删除</view>
+
+        <!-- 滑动内容区 (前景层) -->
+        <view class="slide-content" style="transform: translateX({{item.x}}px); transition: transform 0.3s;">
+          <view class="card-wrap" bindtap="toggleTask" data-index="{{index}}">
+            
+            <!-- 优先级指示条 -->
+            <view wx:if="{{item.priorityColor}}" class="priority-bar" style="background-color: {{item.priorityColor}}"></view>
+            
+            <!-- 左侧勾选框 -->
+            <view class="checkbox-area">
+              <icon wx:if="{{item.completed}}" type="success_no_circle" size="20" color="#07c160"/>
+              <view wx:else class="checkbox-empty"></view>
+            </view>
+
+            <!-- 中间内容区 -->
+            <view class="content-area">
+              <text class="task-text {{item.completed ? 'completed-text' : ''}}">{{item.content}}</text>
+              
+              <!-- 标签渲染 -->
+              <view 
+                wx:if="{{item.tag}}" 
+                class="task-tag"
+                style="background-color: {{item.tagColor}}; color: {{item.textColor}}">
+                {{item.tag}}
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </block>
+  </scroll-view>
+</view>

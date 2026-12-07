@@ -1,0 +1,327 @@
+/* =========================================
+   1. 全局与页面容器
+   ========================================= */
+   page {
+    background-color: #f6f6f6;
+    height: 100%;
+    min-height: 100vh;
+  }
+  
+  .container {
+    padding: 50rpx;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 100vh;
+    box-sizing: border-box;
+    background: #f6f6f6;
+  }
+  
+  /* =========================================
+     2. 头部进度条区域
+     ========================================= */
+  .header { 
+    text-align: center; 
+    margin-bottom: 40rpx; 
+  }
+  
+  .title { 
+    font-size: 24rpx; 
+    color: #888; 
+    letter-spacing: 4rpx; 
+  }
+  
+  .percentage { 
+    font-size: 48rpx; 
+    font-weight: bold; 
+    color: #333; 
+    display: block; 
+    margin: 10rpx 0; 
+  }
+  
+  .progress-bar-bg { 
+    width: 100%; 
+    height: 8rpx; 
+    background: #e8e8e8; 
+    border-radius: 4rpx; 
+    overflow: hidden; 
+  }
+  
+  .progress-bar-fill { 
+    height: 100%; 
+    background: #07c160; 
+    transition: width 0.4s ease-out; 
+  }
+  
+  /* =========================================
+     3. 任务输入区域
+     ========================================= */
+  .input-area {
+    display: flex; 
+    align-items: center; 
+    background: #fff; 
+    padding: 20rpx 30rpx;
+    border-radius: 24rpx; 
+    box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+    margin-bottom: 30rpx;
+  }
+  
+  .input-box { 
+    flex: 1; 
+    font-size: 28rpx; 
+    padding-left: 10rpx; 
+    height: 70rpx; 
+  }
+  
+  .add-btn {
+    background: #07c160; 
+    color: #fff; 
+    font-size: 26rpx; 
+    padding: 0 40rpx;
+    margin-left: 20rpx; 
+    border-radius: 40rpx; 
+    line-height: 2.4; 
+    height: auto; 
+    font-weight: 500;
+  }
+  
+  /* =========================================
+     4. 标签选择栏
+     ========================================= */
+  .tag-selector {
+    display: flex;
+    align-items: center;
+    padding: 20rpx 30rpx;
+    gap: 20rpx;
+    margin-bottom: 20rpx;
+  }
+  
+  .tag-item {
+    padding: 10rpx 24rpx;
+    border-radius: 30rpx;
+    font-size: 26rpx;
+    transition: all 0.5s;
+    line-height: 1;
+  }
+  
+  /* =========================================
+     5. 任务列表与卡片布局
+     ========================================= */
+  /* 列表滚动容器 */
+  .list-container { 
+    flex: 1; 
+    overflow-y: auto; 
+    padding-bottom: 20rpx; 
+  }
+  
+  /* 卡片外层容器（包含滑动与删除按钮） */
+  .slide-item {
+    position: relative;
+    width: 75%; 
+    max-width: 650rpx; /* 修复：统一使用 rpx */
+    height: 120rpx !important;
+    min-height: 120rpx; 
+    margin: 0 auto 20rpx auto; /* 修复：合并重复的 margin */
+    overflow: hidden; 
+    border-radius: 20rpx;
+    background: #fff; 
+    box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.04);
+  }
+  
+  /* 滑动内容层 */
+  .slide-content {
+    position: relative;
+    z-index: 2;
+    display: flex; 
+    width: 100%; 
+    height: 100%;
+    flex-shrink: 0; 
+    align-items: center;
+    background-color: #fff;
+    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  
+  /* 卡片内容包装层 */
+  .card-wrap {
+    display: flex;
+    align-items: center; 
+    padding: 0 20rpx;
+    flex: 1;
+    height: 100%;
+    background-color: #fff;
+    border-bottom: 1rpx solid #f0f0f0;
+  }
+  
+  /* 滑动出来的删除按钮 */
+  .delete-btn {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 120rpx; /* 修复：统一使用 rpx */
+    height: 100%; 
+    flex-shrink: 0; 
+    background-color: #ff4d4f; 
+    color: #fff;
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    font-size: 28rpx;
+    z-index: 1;
+  }
+  
+  /* =========================================
+     6. 任务内容细节（复选框、文字、标签）
+     ========================================= */
+  /* 复选框区域 */
+  .checkbox-area {
+    margin-right: 20rpx;
+    display: flex;
+    align-items: center;
+  }
+  
+  .checkbox-empty { 
+    width: 40rpx; 
+    height: 40rpx; 
+    border: 2rpx solid #d9d9d9; 
+    border-radius: 50%; 
+    margin-right: 20rpx; 
+    flex-shrink: 0; 
+  }
+  
+  /* 任务文字与标签的包裹容器 */
+  .content-area {
+    flex: 1;
+    display: flex;
+    align-items: center; 
+    flex-wrap: wrap;
+    overflow: hidden; /* 防止长文本撑开容器 */
+  }
+  
+  .task-text { 
+    font-size: 28rpx; 
+    color: #333333; 
+    flex: 1; 
+    font-weight: 400; 
+    white-space: nowrap; 
+    overflow: hidden; 
+    text-overflow: ellipsis; 
+    line-height: 1.4;
+    margin-right: 10rpx;
+  }
+  
+  .completed-text { 
+    text-decoration: line-through; 
+    color: #999999; 
+  }
+  
+  /* 任务标签 */
+  .task-tag {
+    display: inline-flex;
+    align-items: center;      
+    justify-content: center;  
+    padding: 4rpx 10rpx;      
+    font-size: 20rpx;
+    line-height: 1;           
+    white-space: nowrap;      
+    border-radius: 6rpx;
+    flex-shrink: 0;           
+    margin-left: 12rpx;       
+    transform: translateY(-0.5rpx); /* 视觉居中微调 */
+  }
+
+  /* 优先级选择器样式 */
+.priority-selector {
+  padding-top: 0;
+}
+.selector-label {
+  font-size: 24rpx;
+  color: #999;
+  margin-right: 10rpx;
+}
+.priority-item {
+  padding: 6rpx 20rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  border: 2rpx solid;
+  transition: all 0.3s;
+}
+
+/* ✅ 新增：优先级指示条 */
+.priority-bar {
+  width: 6rpx;
+  height: 60%;
+  border-radius: 3rpx;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+
+.filter-bar {
+  margin-bottom: 10rpx;
+  padding: 10rpx 30rpx;
+}
+  
+  /* =========================================
+     7. 悬浮清空按钮
+     ========================================= */
+  .clear-floating-btn {
+    position: fixed;
+    bottom: 100rpx; 
+    right: 40rpx;   
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(255, 255, 255, 0.9); 
+    backdrop-filter: blur(10px); 
+    padding: 16rpx 32rpx;
+    border-radius: 50rpx; 
+    box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.1);
+    border: 1rpx solid rgba(0, 0, 0, 0.05);
+    z-index: 999; 
+    transition: all 0.2s ease;
+  }
+  
+  .clear-floating-btn:active {
+    transform: scale(0.95);
+    opacity: 0.8;
+    background-color: #f5f5f5;
+  }
+  
+  .clear-floating-btn .icon {
+    font-size: 32rpx;
+    margin-right: 10rpx;
+  }
+  
+  .clear-floating-btn .txt {
+    font-size: 28rpx;
+    color: #ff4d4f; 
+    font-weight: 500;
+  }
+  
+  /* =========================================
+     8. 空状态提示
+     ========================================= */
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-top: 150rpx; 
+    color: #999;
+  }
+  
+  .empty-icon {
+    font-size: 80rpx;
+    margin-bottom: 20rpx;
+    opacity: 0.6;
+  }
+  
+  .empty-text {
+    font-size: 32rpx;
+    color: #666;
+    margin-bottom: 10rpx;
+  }
+  
+  .empty-sub {
+    font-size: 24rpx;
+    color: #ccc;
+  }

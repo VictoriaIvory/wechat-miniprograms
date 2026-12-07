@@ -1,0 +1,15 @@
+<!-- pages/contact/contact.wxml -->
+<view class="container">
+  <view class="card">
+    <image class="avatar" src="/images/avatar.png" mode="aspectFill" />
+    <view class="info">
+      <view class="name">{{contactName}}</view>
+      <view class="title">{{contactTitle}}</view>
+      <view class="phone">TEL: {{phoneNumber}}</view>
+    </view>
+  </view>
+  
+  <button class="call-button" bindtap="handleMakeCall">
+    一键拨号
+  </button>
+</view>

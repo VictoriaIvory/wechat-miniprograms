@@ -1,0 +1,48 @@
+<view class="container">
+  <!-- 顶部封面图 -->
+  <image class="cover-image" src="{{projectInfo.image}}" mode="aspectFill"></image>
+
+  <!-- 标题区域 -->
+  <view class="header-section">
+    <text class="page-title">{{projectInfo.details.pageTitle}}</text>
+    <view class="divider"></view>
+  </view>
+
+  <!-- 内容循环渲染区 -->
+  <view class="content-blocks">
+    <block wx:for="{{projectInfo.details.blocks}}" wx:key="index">
+
+      <!-- 情况 A：如果是普通信息块（带标题的列表） -->
+      <view class="info-card" wx:if="{{!item.isTextBlock}}">
+        <view class="card-title">{{item.title}}</view>
+        <view class="list-container">
+          <view class="list-item" wx:for="{{item.list}}" wx:key="label" wx:for-item="row">
+            <text class="label">{{row.label}}：</text>
+            <text class="value">{{row.value}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 情况 B：如果是纯文本块（如项目介绍） -->
+      <view class="text-card" wx:else>
+        <view class="card-title">{{item.title}}</view>
+        <text class="text-content">{{item.content}}</text>
+      </view>
+
+    </block>
+
+    <!-- ✅ 特殊功能：如果是交互型项目（如每日计划表），显示跳转按钮 -->
+    <!-- 假设 worklist 中有多个项目 -->
+    <view wx:if="{{projectInfo && projectInfo.id !== 1 && projectInfo.page}}">
+  <navigator url="{{'/pages/' + projectInfo.page + '/index'}}" class="nav-card">
+    <view class="card-content">
+      <view class="card-title">进入项目</view>
+      <view class="card-desc">点击体验真实交互功能</view>
+    </view>
+    <view class="arrow-icon"></view>
+  </navigator>
+</view>
+  </view>
+  <!-- 底部留白 -->
+  <view style="height: 50rpx;"></view>
+</view>

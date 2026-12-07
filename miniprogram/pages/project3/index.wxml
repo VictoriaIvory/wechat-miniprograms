@@ -1,0 +1,186 @@
+<!--pages/project3/index.wxml-->
+<view class="container">
+  <!-- 1. 顶部统计区 -->
+  <view class="stats-row">
+    <view class="stat-item">
+      <text class="stat-label">收入</text>
+      <text class="stat-symbol">¥</text>
+      <text class="stat-amount income">{{totalIncome}}</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-label">结余</text>
+      <text class="stat-symbol">¥</text>
+      <text class="stat-amount balance" style="color: {{balance >= 0 ? '#52c41a' : '#ff4d4f'}}">{{balance}}</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-label">支出</text>
+      <text class="stat-symbol">¥</text>
+      <text class="stat-amount expense">{{totalExpense}}</text>
+    </view>
+  </view>
+  <!-- 月份选择器 -->
+  <view class="filter-container">
+    <picker mode="date" fields="month" value="{{selectedMonth}}" bindchange="onMonthChange">
+      <view class="picker-display">
+        📅 {{selectedMonth}}
+        <text class="arrow">▼</text>
+      </view>
+    </picker>
+  </view>
+  <!-- 2. 记一笔表单区 -->
+  <view class="form-card">
+    <text class="form-title">🖊 记一笔</text>
+    <view class="form-row type-row">
+      <text class="label">类型</text>
+      <radio-group bindchange="onTypeChange" class="radio-group">
+        <label class="radio-label">
+          <radio value="expense" checked="{{billType === 'expense'}}" color="#ff4d4f" /> 支出
+        </label>
+        <label class="radio-label">
+          <radio value="income" checked="{{billType === 'income'}}" color="#52c41a" /> 收入
+        </label>
+      </radio-group>
+    </view>
+    <view class="form-row">
+      <text class="label">金额</text>
+      <input class="input" type="digit" placeholder="0.00" bindinput="onAmountInput" value="{{amount}}" />
+    </view>
+    <view class="form-row">
+      <text class="label">分类</text>
+      <picker mode="selector" range="{{currentCategories}}" value="{{categoryIndex}}" bindchange="onCategoryChange">
+        <view class="picker-display">
+          {{selectedCategory || '请选择分类'}}
+          <text class="arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+    <view class="form-row">
+      <text class="label">备注</text>
+      <input class="input" placeholder="选填" bindinput="onRemarkInput" value="{{remark}}" />
+    </view>
+    <button class="submit-btn" bindtap="onAdd">确认记账</button>
+  </view>
+  <!-- 3. 账单列表区 -->
+  <view class="list-section">
+    <text class="list-title">近期账单</text>
+    <view class="statistics-entry" bindtap="goToStatistics">
+      📊 查看月度统计
+    </view>
+    <!-- 预算卡片 -->
+<view class="budget-card">
+  <view class="budget-header">
+    <text class="budget-title">💰 本月预算</text>
+    <text class="budget-edit" bindtap="showEditBudget">修改预算</text>
+  </view>
+  <view class="budget-numbers">
+    <view class="budget-item">
+      <text class="budget-label">预算</text>
+      <text class="budget-value">¥{{budget}}</text>
+    </view>
+    <view class="budget-item">
+      <text class="budget-label">已用</text>
+      <text class="budget-value" style="color: {{usedPercent > 80 ? '#ff4d4f' : '#333'}}">¥{{usedAmount}}</text>
+    </view>
+    <view class="budget-item">
+      <text class="budget-label">剩余</text>
+      <text class="budget-value" style="color: {{remain >= 0 ? '#52c41a' : '#ff4d4f'}}">¥{{remain}}</text>
+    </view>
+  </view>
+  <!-- 进度条 -->
+  <view class="progress-wrapper">
+    <view class="progress-bar">
+      <view class="progress-fill" style="width: {{usedPercent}}{{percentSymbol}}; background-color: {{usedPercent > 80 ? '#ff4d4f' : '#52c41a'}};"></view>
+    </view>
+    <text class="progress-text">{{usedPercent}}%</text>
+  </view>
+</view>
+    <!-- 搜索框 -->
+    <view class="search-container">
+      <view class="search-box">
+        <text class="search-icon">🔍</text>
+        <input class="search-input" placeholder="搜索账单备注..." value="{{searchKeyword}}" bindinput="onSearchInput" />
+        <text wx:if="{{searchKeyword}}" class="search-clear" bindtap="clearSearch">✕</text>
+      </view>
+    </view>
+    <!-- 空状态提示 -->
+    <view wx:if="{{billList.length === 0}}" class="empty-tip">还没有账单，快去记一笔吧~</view>
+    <!-- 列表循环 -->
+    <block wx:for="{{groupedBills}}" wx:key="date">
+      <view class="date-group-title">{{item.date}}</view>
+      <block wx:for="{{item.items}}" wx:key="id">
+        <view class="bill-item" bindtap="onEdit" data-id="{{item.id}}">
+          <view class="bill-left">
+            <text class="bill-category">{{item.category}}</text>
+            <text class="bill-remark">{{item.remark || '无备注'}}</text>
+          </view>
+          <view class="bill-right">
+            <text class="bill-amount" style="color: {{item.type === 'income' ? '#52c41a' : '#ff4d4f'}}">
+              {{item.type === 'income' ? '+' : '-'}}¥ {{item.amount}}
+            </text>
+            <text class="bill-time">{{item.timeStr}}</text>
+            <view class="delete-btn" catchtap="onDelete" data-id="{{item.id}}">🗑️</view>
+          </view>
+        </view>
+      </block>
+    </block>
+  </view>
+  <!-- 图表切换标签 -->
+  <view class="chart-tabs">
+    <view class="tab-item {{ chartType === 'expense' ? 'active' : '' }}" bindtap="switchChart" data-type="expense">
+      支出
+    </view>
+    <view class="tab-item {{ chartType === 'income' ? 'active' : '' }}" bindtap="switchChart" data-type="income">
+      收入
+    </view>
+  </view>
+  <view class="chart-container">
+    <ec-canvas id="mychart-dom-pie" canvas-id="mychart-pie" ec="{{ ec }}" style="{{hasChartData ? '' : 'display: none;'}}"></ec-canvas>
+    <view wx:if="{{ !hasChartData }}" class="chart-empty-tip">
+      📊 暂无支出数据，请先记账
+    </view>
+  </view>
+  <!-- 修改预算弹窗 -->
+<view class="edit-mask" wx:if="{{showBudgetModal}}" bindtap="hideBudgetModal">
+  <view class="edit-panel" >
+    <view class="edit-title">修改本月预算</view>
+    <view class="edit-row">
+      <text class="label">预算金额</text>
+      <input class="input" type="digit" placeholder="请输入预算" bindinput="onBudgetInput" value="{{tempBudget}}" />
+    </view>
+    <view class="edit-actions">
+      <button class="cancel-btn" bindtap="hideBudgetModal">取消</button>
+      <button class="save-btn" bindtap="saveBudget">确认修改</button>
+    </view>
+  </view>
+</view>
+  <!-- 5. 编辑弹窗 (移出列表循环，作为全局遮罩) -->
+  <view class="edit-mask" wx:if="{{showEditModal}}" bindtap="hideEditModal">
+    <view class="edit-panel" catchtap="">
+      <view class="edit-title">修改账单</view>
+      <view class="edit-row">
+        <text class="label">金额</text>
+        <input class="input" type="digit" placeholder="0.00" bindinput="onEditAmountInput" value="{{editForm.amount}}" />
+      </view>
+
+      <view class="edit-row">
+        <text class="label">分类</text>
+        <picker mode="selector" range="{{editCategoryList}}" bindchange="onEditCategoryChange">
+          <view class="picker-display">
+            {{editForm.category || '请选择分类'}}
+            <text class="arrow">▼</text>
+          </view>
+        </picker>
+      </view>
+
+      <view class="edit-row">
+        <text class="label">备注</text>
+        <input class="input" placeholder="选填" bindinput="onEditRemarkInput" value="{{editForm.remark}}" />
+      </view>
+
+      <view class="edit-actions">
+        <button class="cancel-btn" bindtap="hideEditModal">取消</button>
+        <button class="save-btn" bindtap="saveEdit">保存修改</button>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,44 @@
+<view class="container">
+  <!-- 月份选择器 -->
+  <view class="filter-container">
+    <picker mode="date" fields="month" value="{{selectedMonth}}" bindchange="onMonthChange">
+      <view class="picker-display">
+        📅 {{selectedMonth}}
+        <text class="arrow">▼</text>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 类型切换 -->
+  <view class="type-tabs">
+    <view class="tab-item {{statType === 'expense' ? 'active' : ''}}" bindtap="switchType" data-type="expense">支出</view>
+    <view class="tab-item {{statType === 'income' ? 'active' : ''}}" bindtap="switchType" data-type="income">收入</view>
+  </view>
+
+  <!-- 汇总列表 -->
+  <view class="summary-list">
+    <view wx:if="{{summaryList.length === 0}}" class="empty-tip">本月暂无{{statType === 'expense' ? '支出' : '收入'}}记录</view>
+    <view wx:for="{{summaryList}}" wx:key="category" class="summary-item">
+      <text class="category">{{item.category}}</text>
+      <view class="right">
+        <text class="amount">¥{{item.amount}}</text>
+        <text class="percent">{{item.percent}}%</text>
+        <!-- 进度条 -->
+        <view class="progress-bar">
+          <view class="progress" style="width: {{item.percent}};"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 饼图 -->
+  <view class="chart-container">
+    <ec-canvas
+      id="stat-pie"
+      canvas-id="stat-pie"
+      ec="{{ ec }}"
+      style="{{ hasChartData ? '' : 'display: none;' }}"
+    ></ec-canvas>
+    <view wx:if="{{ !hasChartData }}" class="chart-empty-tip">暂无数据</view>
+  </view>
+</view>

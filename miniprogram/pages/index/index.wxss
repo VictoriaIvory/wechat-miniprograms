@@ -1,0 +1,96 @@
+/**index.wxss**/
+
+/* 全局容器 */
+.container {
+  padding: 40rpx;
+  background-color: #f8f9fa; /* 浅灰背景，显高级 */
+  min-height: 100vh;
+}
+
+/* 1. 个人信息区样式 */
+.profile-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 60rpx;
+  padding-top: 40rpx;
+}
+
+.avatar {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%; /* 圆形头像 */
+  border: 4rpx solid #fff;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.1);
+  margin-bottom: 20rpx;
+  background-color: #eee; /* 没图时的占位色 */
+}
+
+.name {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.bio {
+  font-size: 26rpx;
+  color: #666;
+  background: #fff;
+  padding: 8rpx 20rpx;
+  border-radius: 30rpx;
+}
+
+/* 2. 作品展示区样式 */
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 30rpx;
+  border-left: 8rpx solid #07c160; /* 微信绿装饰条 */
+  padding-left: 20rpx;
+}
+
+.works-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between; /* 两端对齐 */
+}
+
+.work-card {
+  width: 48%; /* 一行两个 */
+  background: #fff;
+  border-radius: 16rpx;
+  overflow: hidden;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.05);
+}
+
+.work-img {
+  width: 100%;
+  height: 360rpx;
+  background-color: #eee; /* 没图时的占位色 */
+  display:block;
+}
+
+.work-title {
+  display: block;
+  padding: 20rpx;
+  font-size: 28rpx;
+  color: #333;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis; /* 文字太长显示省略号 */
+}
+.contact-section {
+  text-align: center;
+  margin: 40rpx 0;
+  font-size: 28rpx;
+  color: #666;
+}
+
+.contact-link {
+  color: #007AFF;
+  font-weight: bold;
+  margin: 0 10rpx;
+}

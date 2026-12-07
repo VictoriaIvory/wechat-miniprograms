@@ -1,0 +1,100 @@
+<!--pages/project4/index.wxml-->
+<view class="container">
+  <!-- 顶部统计 -->
+  <view class="stats-row">
+    <view class="stat-item">
+      <text class="stat-label">总物品</text>
+      <text class="stat-amount">{{totalCount}}</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-label">即将到期</text>
+      <text class="stat-amount warning">{{warningCount}}</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-label">已过期</text>
+      <text class="stat-amount expired">{{expiredCount}}</text>
+    </view>
+  </view>
+
+  <!-- 分类筛选 -->
+  <view class="category-tabs">
+    <view wx:for="{{categories}}" wx:key="*this"
+          class="tab-item {{currentCategory === item ? 'active' : ''}}"
+          bindtap="onCategoryTap" data-category="{{item}}">
+      {{item}}
+    </view>
+  </view>
+
+  <!-- 扫码与添加按钮 -->
+  <view class="action-bar">
+    <button class="scan-btn" bindtap="handleScan">📷 扫码添加</button>
+    <button class="add-btn" bindtap="showAddModal">➕ 手动添加</button>
+  </view>
+
+  <!-- 物品列表 -->
+  <view class="list-section">
+    <view wx:if="{{items.length === 0}}" class="empty-tip">暂无物品，赶快添加吧~</view>
+    <view wx:for="{{items}}" wx:key="id" class="item-card status-{{item.status}}" bindtap="editItem" data-id="{{item.id}}">
+      <view class="card-left">
+        <text class="item-name">{{item.name}}</text>
+        <text class="item-category">{{item.category}}</text>
+        <text class="item-remark">{{item.remark || '无备注'}}</text>
+      </view>
+      <view class="card-right">
+        <view class="status-badge status-{{item.status}}">
+          {{item.status === 'expired' ? '已过期' : item.status === 'warning' ? '即将到期' : '正常'}}
+        </view>
+        <text class="days">{{item.diffDays >= 0 ? item.diffDays : '已过' + Math.abs(item.diffDays)}}天</text>
+        <text class="expire-date">到期: {{item.expireDate}}</text>
+        <view class="delete-btn" catchtap="deleteItem" data-id="{{item.id}}">🗑️</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 添加/编辑弹窗 -->
+  <view class="modal-mask" wx:if="{{showModal}}" bindtap="closeModal">
+    <view class="modal-panel" catchtap="">
+      <view class="modal-title">{{isEdit ? '编辑物品' : '添加物品'}}</view>
+      <view class="form-row">
+        <text class="label">名称</text>
+        <input class="input" placeholder="如：纯牛奶" value="{{form.name}}" bindinput="onFormInput" data-field="name" />
+      </view>
+      <view class="form-row">
+        <text class="label">分类</text>
+        <picker mode="selector" range="{{['食品','图书','美妆','其他']}}" value="{{['食品','图书','美妆','其他'].indexOf(form.category)}}" bindchange="onFormInput" data-field="category">
+          <view class="picker-value">{{form.category}}</view>
+        </picker>
+      </view>
+      <view class="form-row">
+        <text class="label">条形码</text>
+        <input class="input" placeholder="扫码自动填入" value="{{form.barcode}}" bindinput="onFormInput" data-field="barcode" />
+      </view>
+      <view class="form-row">
+        <text class="label">购买日期</text>
+        <picker mode="date" value="{{form.buyDate}}" bindchange="onDateChange" data-field="buyDate">
+          <view class="picker-value">{{form.buyDate || '请选择'}}</view>
+        </picker>
+      </view>
+      <view class="form-row">
+        <text class="label">到期日期</text>
+        <picker mode="date" value="{{form.expireDate}}" bindchange="onDateChange" data-field="expireDate">
+          <view class="picker-value">{{form.expireDate || '请选择'}}</view>
+        </picker>
+      </view>
+      <view class="form-row">
+        <text class="label">提前提醒</text>
+        <picker mode="selector" range="{{[1,3,5,7,10,15]}}" value="{{[1,3,5,7,10,15].indexOf(form.remindDays)}}" bindchange="onRemindDaysChange">
+          <view class="picker-value">{{form.remindDays}}天</view>
+        </picker>
+      </view>
+      <view class="form-row">
+        <text class="label">备注</text>
+        <input class="input" placeholder="选填" value="{{form.remark}}" bindinput="onFormInput" data-field="remark" />
+      </view>
+      <view class="modal-actions">
+        <button class="cancel-btn" bindtap="closeModal">取消</button>
+        <button class="save-btn" bindtap="submitForm">保存</button>
+      </view>
+    </view>
+  </view>
+</view>

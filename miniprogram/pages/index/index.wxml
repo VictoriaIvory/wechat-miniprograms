@@ -1,0 +1,36 @@
+<!--index.wxml-->
+<view class="container">
+  <!-- 1. 顶部个人信息区 -->
+  <view class="profile-section">
+    <image class="avatar" src="/images/avatar.png" mode="aspectFill"></image>
+    <text class="name">示例用户</text>
+    <text class="bio">UI设计师 / 前端开发者 / AI agent</text>
+  </view>
+
+  <!-- 2. 作品展示区 -->
+  <view class="works-section">
+    <view class="section-title">我的作品</view>
+
+    <!-- 作品列表容器：使用 wx:for 循环渲染 -->
+    <view class="works-grid">
+      <navigator 
+        wx:for="{{workList}}" 
+        wx:key="id" 
+        class="work-card" 
+        url="/pages/detail/index?id={{item.id}}"
+      >
+        <image class="work-img" src="{{item.image}}" mode="aspectFill"></image>
+        <text class="work-title">{{item.title}}</text>
+      </navigator>
+    </view>
+  </view>
+</view>
+
+<!-- 底部联系方式 -->
+<view class="contact-section">
+  <text>想联系我？</text>
+  <navigator url="/pages/contact/index" hover-class="none">
+    <text class="contact-link">点击这里</text>
+  </navigator>
+  <text>获取我的联系方式</text>
+</view>
